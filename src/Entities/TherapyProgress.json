@@ -1,0 +1,77 @@
+{
+  "name": "TherapyProgress",
+  "type": "object",
+  "properties": {
+    "patient_email": {
+      "type": "string",
+      "description": "Email of the patient"
+    },
+    "therapy_cycle_name": {
+      "type": "string",
+      "description": "Name of the current therapy cycle"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_sessions": {
+      "type": "number",
+      "description": "Total planned sessions"
+    },
+    "completed_sessions": {
+      "type": "number",
+      "default": 0
+    },
+    "current_phase": {
+      "type": "string",
+      "enum": [
+        "purvakarma",
+        "pradhanakarma",
+        "paschatkarma"
+      ],
+      "description": "Current phase of Panchakarma"
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "target_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "completed": {
+            "type": "boolean",
+            "default": false
+          },
+          "completed_date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "overall_progress_percentage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0
+    }
+  },
+  "required": [
+    "patient_email",
+    "therapy_cycle_name",
+    "start_date",
+    "total_sessions"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "PatientMessage",
+  "type": "object",
+  "properties": {
+    "patient_email": {
+      "type": "string",
+      "description": "Email of the patient sending the message"
+    },
+    "practitioner_email": {
+      "type": "string",
+      "description": "Email of the practitioner receiving the message"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Message subject"
+    },
+    "message": {
+      "type": "string",
+      "description": "Message content"
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "general",
+        "urgent",
+        "appointment_request",
+        "feedback"
+      ],
+      "default": "general",
+      "description": "Type of message"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "sent",
+        "read",
+        "replied"
+      ],
+      "default": "sent",
+      "description": "Message status"
+    },
+    "reply_message": {
+      "type": "string",
+      "description": "Practitioner's reply"
+    },
+    "replied_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When practitioner replied"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "default": "normal"
+    }
+  },
+  "required": [
+    "patient_email",
+    "practitioner_email",
+    "subject",
+    "message"
+  ]
+}

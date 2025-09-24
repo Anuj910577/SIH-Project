@@ -1,0 +1,82 @@
+{
+  "name": "TherapySession",
+  "type": "object",
+  "properties": {
+    "patient_email": {
+      "type": "string",
+      "description": "Email of the patient"
+    },
+    "therapy_type": {
+      "type": "string",
+      "enum": [
+        "abhyanga",
+        "shirodhara",
+        "panchakarma_detox",
+        "nasya",
+        "basti",
+        "virechana",
+        "vamana",
+        "raktamokshana"
+      ],
+      "description": "Type of Ayurvedic therapy"
+    },
+    "session_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the therapy session"
+    },
+    "session_time": {
+      "type": "string",
+      "description": "Time of the session (e.g., 10:00 AM)"
+    },
+    "practitioner_name": {
+      "type": "string",
+      "description": "Name of the assigned practitioner"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 60,
+      "description": "Duration of session in minutes"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "in_progress",
+        "completed",
+        "cancelled",
+        "rescheduled"
+      ],
+      "default": "scheduled"
+    },
+    "location": {
+      "type": "string",
+      "description": "Treatment room or location"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Special instructions or notes"
+    },
+    "pre_session_instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Instructions to follow before session"
+    },
+    "post_session_instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Instructions to follow after session"
+    }
+  },
+  "required": [
+    "patient_email",
+    "therapy_type",
+    "session_date",
+    "session_time",
+    "practitioner_name"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "WellnessTip",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Title of wellness tip"
+    },
+    "content": {
+      "type": "string",
+      "description": "Content of the wellness tip"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "diet",
+        "lifestyle",
+        "meditation",
+        "yoga",
+        "herbs",
+        "seasonal",
+        "general"
+      ],
+      "description": "Category of wellness tip"
+    },
+    "dosha_focus": {
+      "type": "string",
+      "enum": [
+        "vata",
+        "pitta",
+        "kapha",
+        "tridoshic"
+      ],
+      "description": "Which dosha this tip primarily benefits"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Optional image URL for the tip"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "content",
+    "category"
+  ]
+}

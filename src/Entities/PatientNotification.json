@@ -1,0 +1,63 @@
+{
+  "name": "PatientNotification",
+  "type": "object",
+  "properties": {
+    "patient_email": {
+      "type": "string",
+      "description": "Email of the patient"
+    },
+    "title": {
+      "type": "string",
+      "description": "Notification title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Notification message"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "reminder",
+        "instruction",
+        "alert",
+        "wellness_tip",
+        "appointment"
+      ],
+      "description": "Type of notification"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "default": "medium"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false
+    },
+    "scheduled_for": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When to show this notification"
+    },
+    "related_session_id": {
+      "type": "string",
+      "description": "Related therapy session ID if applicable"
+    },
+    "action_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether notification requires patient action"
+    }
+  },
+  "required": [
+    "patient_email",
+    "title",
+    "message",
+    "type"
+  ]
+}
